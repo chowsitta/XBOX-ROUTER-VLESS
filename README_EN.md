@@ -16,14 +16,25 @@ Zero-Python router toolkit for **Keenetic (Entware/OPKG)** and **OpenWrt** that 
 
 ---
 
-## 🟦 Keenetic (Entware / OPKG)
-1. Enable **OPKG** in KeeneticOS components and initialize Entware on a USB drive.
-2. Connect via SSH (`ssh root@192.168.1.1 -p 222`) and run:
-```sh
-opkg update && opkg install curl
-curl -fsSL https://raw.githubusercontent.com/chowsitta/XBOX-ROUTER-VLESS/main/keenetic/install-keenetic.sh -o /tmp/install-keenetic.sh
-sh /tmp/install-keenetic.sh
-```
+## 🟦 Step-by-Step Setup on Keenetic (Entware / OPKG)
+
+1. **Prepare a USB flash drive:** format it as **`ext4`**, create an **`install`** folder at the root, and place the Entware installer archive inside (e.g. `mipsel-installer.tar.gz` for Viva/Giga/Ultra/Hopper, or `aarch64-installer.tar.gz` for ARM64 models).
+2. **Enable OPKG on Keenetic:** go to *Management → System Settings → Component options*, install **OPKG support**, then enable OPKG on your USB drive and wait 2–3 minutes for Entware to initialize.
+3. **Connect via SSH (port 222):** open PowerShell/Terminal and run:
+   ```powershell
+   ssh root@192.168.1.1 -p 222
+   ```
+   Type `yes` on the fingerprint prompt, then enter the default password `keenetic` *(characters are hidden while typing)*.
+4. **Run the installer** (one command at a time):
+   ```sh
+   opkg update && opkg install curl
+   curl -fsSL https://raw.githubusercontent.com/chowsitta/XBOX-ROUTER-VLESS/main/keenetic/install-keenetic.sh -o /tmp/install-keenetic.sh
+   sh /tmp/install-keenetic.sh
+   ```
+   When prompted, paste your `vless://...` link and enter either your Xbox static LAN IP (e.g. `192.168.1.73`) or your dedicated Xbox Wi-Fi subnet (e.g. `192.168.2.0/24`).
+5. **Verify:** run `xbox-vless status` (should print `running`).
+
+---
 
 ## 🟧 OpenWrt (22.03 / 23.05 / 24.10)
 ```sh
@@ -31,6 +42,8 @@ opkg update && opkg install curl
 curl -fsSL https://raw.githubusercontent.com/chowsitta/XBOX-ROUTER-VLESS/main/openwrt/install-openwrt.sh -o /tmp/install-openwrt.sh
 sh /tmp/install-openwrt.sh
 ```
+
+---
 
 ## 🛠 Management CLI
 ```sh
@@ -40,3 +53,5 @@ xbox-vless mode full|split         # switch full tunnel vs Xbox-domains-only
 xbox-vless status|restart|stop     # manage service
 xbox-vless log                     # view logs
 ```
+
+On the Xbox itself, set **DNS: Automatic** and restart the console (*Alternate MAC address → Clear → Restart*).
